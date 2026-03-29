@@ -5,7 +5,15 @@
 const DSA_DEFAULT_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
 
 function DSA_initStore() {
-  if (!DSA_Store.get('initialised')) {
+  const DATA_VERSION = '2.0';
+  if (DSA_Store.get('initialised') && DSA_Store.get('dataVersion') === DATA_VERSION) {
+    return;
+  }
+  // Clear stale data from previous build/version
+  ['services','projects','testimonials','settings','timeline','messages','initialised','dataVersion'].forEach(function(k) {
+    localStorage.removeItem('dsa_' + k);
+  });
+  if (true) {
     DSA_Store.set('services', [
       {
         id: 'svc-001',
@@ -52,11 +60,7 @@ function DSA_initStore() {
         description: 'Complete design and commissioning of a 132kV/33kV grid substation including transformer sizing, protection coordination, and civil works supervision.',
         country: 'Saudi Arabia',
         category: 'Substation Design',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-substation.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2023'
       },
       {
@@ -65,11 +69,7 @@ function DSA_initStore() {
         description: 'Full power system design for a large industrial complex — including HV/MV switchgear, load flow analysis, and emergency backup systems.',
         country: 'UAE',
         category: 'Switchgear',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-switchgear.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2022'
       },
       {
@@ -78,11 +78,7 @@ function DSA_initStore() {
         description: 'Supply, erection, and commissioning of 40MVA power transformers with full protection scheme implementation and FAT/SAT testing.',
         country: 'Pakistan',
         category: 'Power Systems',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1544724569-5f546fd6f2b6?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-transformer.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2023'
       },
       {
@@ -91,11 +87,7 @@ function DSA_initStore() {
         description: 'Modernisation of legacy control room with state-of-the-art SCADA infrastructure, RTUs, and fibre optic communication network.',
         country: 'Nigeria',
         category: 'SCADA',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-control-room.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2021'
       },
       {
@@ -104,11 +96,7 @@ function DSA_initStore() {
         description: 'Assessment, design, and rehabilitation of 220km 66kV overhead transmission line including tower inspection and conductor replacement.',
         country: 'Kenya',
         category: 'Transmission',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1473968512647-3e4472422751?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-transmission.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2022'
       },
       {
@@ -117,11 +105,7 @@ function DSA_initStore() {
         description: 'Design and integration of 10MW standby diesel generation facility with automatic transfer switching and grid synchronisation controls.',
         country: 'Bangladesh',
         category: 'Power Systems',
-<<<<<<< HEAD
         image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2670&auto=format&fit=crop',
-=======
-        image: 'assets/images/project-generator.png',
->>>>>>> ed82b0275c398cf7535c51d759343f44046165df
         year: '2024'
       }
     ]);
@@ -184,6 +168,7 @@ function DSA_initStore() {
     DSA_Store.set('messages', []);
 
     DSA_Store.set('initialised', true);
-    console.log('[DSA Store] Initialised with default data');
+    DSA_Store.set('dataVersion', '2.0');
+    console.log('[DSA Store] Initialised with default data v2.0');
   }
 }
